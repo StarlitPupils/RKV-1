@@ -1,0 +1,21 @@
+name: ARIES ranker controls
+on:
+  push:
+    branches: ['codex/aries-ranker-ci-20261203']
+permissions:
+  contents: read
+jobs:
+  owned:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Check source and independent scoring on owned data
+        run: |
+          python -B benchmarks/aries-ranker/stage.py --help
+          python -B benchmarks/aries-ranker/owned.py "$RUNNER_TEMP/aries-owned"
