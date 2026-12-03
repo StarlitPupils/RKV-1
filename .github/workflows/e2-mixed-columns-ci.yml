@@ -1,0 +1,23 @@
+name: E2 mixed columns owned controls
+on:
+  push:
+    branches: ['codex/e2-mixed-columns-ci-20261203']
+permissions:
+  contents: read
+jobs:
+  owned:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install pinned Zstandard wheel
+        run: |
+          python -m pip --disable-pip-version-check install --only-binary=:all: zstandard==0.24.0
+      - name: Verify fixed indexed representation on owned inputs
+        run: |
+          python -B benchmarks/e2-mixed-columns/owned.py "$RUNNER_TEMP/e2-owned"
