@@ -16,7 +16,8 @@ jobs:
         with:
           python-version: '3.13'
       - name: Install pinned Zstandard wheel
-        run: python -m pip --disable-pip-version-check install --only-binary=:all: zstandard==0.24.0
+        run: |
+          python -m pip --disable-pip-version-check install --only-binary=:all: zstandard==0.24.0
       - name: Check indexed PCM and independent restoration on owned data
         run: |
           python -B benchmarks/e3-pcm/measure.py --help
